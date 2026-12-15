@@ -34,4 +34,4 @@ jobs:
       - name: API tests against real MySQL
         run: |
           mysql -h 127.0.0.1 -uroot -prootpw campus_test < db/schema.sql
-          TEST_MYSQL_HOST=127.0.0.1 TEST_MYSQL_PASSWORD=testpw TEST_MYSQL_ALLOW_PUBLIC_KEY_RETRIEVAL=1 node --test tests/api.test.js tests/build2.test.js
+          TEST_MYSQL_HOST=127.0.0.1 TEST_MYSQL_PASSWORD=testpw TEST_MYSQL_ALLOW_PUBLIC_KEY_RETRIEVAL=1 node --test --test-concurrency=1 tests/api.test.js tests/build2.test.js
