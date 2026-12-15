@@ -1,0 +1,14 @@
+ID,Risk,Probability (1-5),Impact (1-5),Score,Owner,Mitigation
+R12,Guide overload: one class makes 25 to 50 teams,3,3,9,Product Owner,Auto-balance spreads teams evenly over guides; the admin can set a limit and move any team.
+R13,A class is checked in an unfair way,2,4,8,Product Owner,"The method per class is set by the admin before registration, fixed per team, and shown to students; the teacher confirms the mapping."
+R1,Scope creep from the three unique features,4,4,16,Both,Build the MVP first; Should/Could stories stay in the backlog; Product Owner says no to additions after sprint planning.
+R2,Partner unavailable or uneven workload,3,5,15,Both,Roles rotate each sprint; pair programming; weekly look at commits per member; both members can run the whole system.
+R3,Sprint 3 is only one week,4,3,12,Scrum Master,Move US-10 (Could) out if velocity is low; start US-09 in the last days of Sprint 2.
+R4,"No free MySQL host, or free-tier limits",3,4,12,Developer on deployment,Choose a free MySQL-compatible host by week 10; fall back to docker compose on a laptop for the demo.
+R5,Outsiders try to get access,2,5,10,Both,"College-domain check, admin approval, hashed passwords, login rate limit, role checks on every route (built and tested)."
+R6,Secrets committed to Git by mistake,2,5,10,Both,.gitignore for .env and seed-credentials.csv; pull request checklist; rotate a leaked secret at once.
+R7,Duplicate check blocks a good idea or misses a copy,3,3,9,Product Owner,Admin makes the final decision and sees scores; thresholds tuned with real titles after Review 1.
+R8,Approval emails not delivered (no SMTP),3,3,9,Developer on backend,Every email is saved in the admin Email outbox; configure SMTP before the final demo.
+R9,GitHub API limits or token problems,3,3,9,Developer on US-10,Token in an environment variable; cache results; tests use fake commit data.
+R10,Late discovery of defects,3,3,9,Both,Tests on every push in GitHub Actions; test-driven development for rules; defect log from sprint 1.
+R11,Database misconfiguration or data loss,2,4,8,Developer on backend,Schema created automatically; data in MySQL volume; export a backup before each demo.

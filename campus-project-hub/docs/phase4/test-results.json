@@ -1,0 +1,158 @@
+{
+  "date": "2026-12-14",
+  "method": "scripts/run-test-cases.js (API level on the real application code (in-memory data, or MySQL when TEST_MYSQL_HOST is set); TC-30 and TC-38 in a real browser with Playwright)",
+  "results": {
+    "TC-01": {
+      "result": "Pass",
+      "note": "Login 200, role student"
+    },
+    "TC-02": {
+      "result": "Pass",
+      "note": "Both: \"Invalid email or password\""
+    },
+    "TC-03": {
+      "result": "Pass",
+      "note": "After 5 wrong tries the right password gets 429: Too many attempts. Try again in a few minutes."
+    },
+    "TC-04": {
+      "result": "Pass",
+      "note": "Both refused (400): \"Use your college email (ending @kristujayanti.com)\" / \"Student email must look like 26mcaa01@kristujayanti.com (section a, b or c, number 01 to 50)\""
+    },
+    "TC-05": {
+      "result": "Pass",
+      "note": "Request created; login before approval refused (403): Your registration is waiting for admin approval. You will get an email once it is approved."
+    },
+    "TC-06": {
+      "result": "Pass",
+      "note": "Approved; approval email in outbox; student can log in"
+    },
+    "TC-07": {
+      "result": "Pass",
+      "note": "Temporary password forced a change; old password then refused (401)"
+    },
+    "TC-08": {
+      "result": "Pass",
+      "note": "Alone: pending, id CH-A-001"
+    },
+    "TC-09": {
+      "result": "Pass",
+      "note": "Same class pair created; other class refused: \"Your partner must be from your class (section A), because each class is checked in its own way\""
+    },
+    "TC-10": {
+      "result": "Pass",
+      "note": "Second team refused (409); partner already in a team refused (409)"
+    },
+    "TC-11": {
+      "result": "Pass",
+      "note": "Live check: blocked=true; registration refused (409)"
+    },
+    "TC-12": {
+      "result": "Pass",
+      "note": "Another student sees CH-A-001 labelled pending"
+    },
+    "TC-13": {
+      "result": "Pass",
+      "note": "Reject without reason refused; with reason ok; member free to register again"
+    },
+    "TC-14": {
+      "result": "Pass",
+      "note": "Dashboard 0 before approval, 1 after"
+    },
+    "TC-15": {
+      "result": "Pass",
+      "note": "6 teams over 5 guides: counts 2,1,1,1,1; 6 guide emails"
+    },
+    "TC-16": {
+      "result": "Pass",
+      "note": "Team moved from guide 1 to guide 2; counts updated"
+    },
+    "TC-17": {
+      "result": "Pass",
+      "note": "Other guide gets 404: No such team"
+    },
+    "TC-18": {
+      "result": "Pass",
+      "note": "Valid saved; bad link refused (400); duplicate username refused (409)"
+    },
+    "TC-19": {
+      "result": "Pass",
+      "note": "With fake commit data (GitHub not reachable here): not ready while Santosh has 0, ready after he has 2"
+    },
+    "TC-20": {
+      "result": "Pass",
+      "note": "Rating 2 blocks verify; rating 3 allows it"
+    },
+    "TC-21": {
+      "result": "Pass",
+      "note": "Partial checklist blocks verify; full checklist allows it"
+    },
+    "TC-22": {
+      "result": "Pass",
+      "note": "Change after verify refused (409): This evidence is verified and locked"
+    },
+    "TC-23": {
+      "result": "Pass",
+      "note": "Before verify refused; over-maximum and 7.3 refused (400); valid criterion marks saved, total 8.5"
+    },
+    "TC-24": {
+      "result": "Pass",
+      "note": "Future week refused (409): Review 2 is not open yet (opens 2026-12-20). Ask the admin to change its dates.; allowed after date change"
+    },
+    "TC-25": {
+      "result": "Pass",
+      "note": "Other team: 404; own team: 200"
+    },
+    "TC-26": {
+      "result": "Pass",
+      "note": "Four reviews full marks: total 50, grade O; CSV contains the team"
+    },
+    "TC-27": {
+      "result": "Pass",
+      "note": "Title =1+1... exported as '=1+1... (apostrophe added)"
+    },
+    "TC-28": {
+      "result": "Pass",
+      "note": "Old class-A team keeps git; new class-A team uses viva"
+    },
+    "TC-29": {
+      "result": "Pass",
+      "note": "New database connection (like a restart) still finds CH-A-001 and 150 accounts"
+    },
+    "TC-31": {
+      "result": "Pass",
+      "note": "Student on admin address: 403 Not allowed for your role"
+    },
+    "TC-32": {
+      "result": "Pass",
+      "note": "Same answer for real and unknown email; one email created"
+    },
+    "TC-33": {
+      "result": "Pass",
+      "note": "First use ok; second use refused; link older than 30 minutes refused"
+    },
+    "TC-34": {
+      "result": "Pass",
+      "note": "Student upload 403; fake .png 415; admin upload 200"
+    },
+    "TC-35": {
+      "result": "Pass",
+      "note": "1 created with a temporary password; 2 skipped (duplicate id, outside address)"
+    },
+    "TC-36": {
+      "result": "Pass",
+      "note": "Temporary password forces a change; disabled account refused (403)"
+    },
+    "TC-37": {
+      "result": "Pass",
+      "note": "Changed before marks (200); after marks refused (409): Marks have already been entered, so the maximums are locked"
+    },
+    "TC-30": {
+      "result": "Pass",
+      "note": "Logged in using only the keyboard; focused BUTTON shows a 2px outline"
+    },
+    "TC-38": {
+      "result": "Pass",
+      "note": "Dark choice remembered after reload (body rgb(10, 16, 32)); at 390 px no sideways scroll on 4 pages and the menu is at the bottom"
+    }
+  }
+}

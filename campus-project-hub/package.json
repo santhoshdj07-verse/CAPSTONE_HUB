@@ -1,0 +1,23 @@
+{
+  "name": "capstone-hub",
+  "version": "0.1.0",
+  "description": "Capstone Hub: a web platform for project teams, guides and reviews (Agile project 25MCC7P221)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "MEMORY_DB=1 node src/server.js",
+    "mail:test": "node scripts/mail-test.js",
+    "testcases": "node scripts/run-test-cases.js",
+    "test": "node --test tests/*.test.js",
+    "coverage": "node --test --experimental-test-coverage tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2",
+    "mysql2": "^3.11.0",
+    "nodemailer": "^10.6.6"
+  }
+}

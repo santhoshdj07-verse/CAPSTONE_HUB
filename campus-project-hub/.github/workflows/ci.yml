@@ -1,0 +1,28 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: rootpw
+          MYSQL_DATABASE: campus_test
+          MYSQL_USER: hub
+          MYSQL_PASSWORD: testpw
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -prootpw"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - name: Unit and API tests (in-memory database)
+        run: npm test
+      - name: API tests against real MySQL
+        run: |
+          mysql -h 127.0.0.1 -uroot -prootpw campus_test < db/schema.sql
+          TEST_MYSQL_HOST=127.0.0.1 TEST_MYSQL_PASSWORD=testpw node --test tests/api.test.js tests/build2.test.js

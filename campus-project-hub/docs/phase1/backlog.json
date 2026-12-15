@@ -1,0 +1,168 @@
+[
+  {
+    "id": "US-01",
+    "title": "Log in securely",
+    "role": "All users",
+    "moscow": "Must",
+    "pts": 5,
+    "sprint": 1,
+    "status": "Built (Build 1), tested",
+    "story": "As a student, guide or admin, I want to log in with my college email and password so that I only see what my role allows.",
+    "ac": [
+      "Given an account that exists and is active, when I enter the right email and password, then I reach the dashboard for my role.",
+      "Given an unknown email or a wrong password, when I try to log in, then I see the same message 'Invalid email or password'.",
+      "Given 5 wrong passwords in 15 minutes, when I try again, then login is blocked for a while.",
+      "Given an account waiting for approval, when I log in, then I am told it is waiting for the admin."
+    ],
+    "dependsOn": ""
+  },
+  {
+    "id": "US-02",
+    "title": "Request access with college email",
+    "role": "Student",
+    "moscow": "Must",
+    "pts": 3,
+    "sprint": 1,
+    "status": "Built (Build 1), tested",
+    "story": "As a new student, I want to request access with my college email so that the admin can approve me.",
+    "ac": [
+      "Given an email that does not end with @kristujayanti.com, when I send the request, then it is refused.",
+      "Given a valid college email and a password of 8+ characters with a letter and a digit, when I send the request, then it is saved as pending.",
+      "Given an id that is not of the form 26mca[a-c]01 to 26mca[a-c]50 (one class = 50 students), when I send the request, then it is refused.",
+      "Given a pending request, when I try to log in, then I cannot enter until the admin approves."
+    ],
+    "dependsOn": ""
+  },
+  {
+    "id": "US-03",
+    "title": "Admin manages accounts",
+    "role": "Admin",
+    "moscow": "Must",
+    "pts": 5,
+    "sprint": 1,
+    "status": "Built (Build 1), tested",
+    "story": "As the project admin, I want to approve or reject student requests and create faculty logins so that only trusted people can use the portal.",
+    "ac": [
+      "Given a pending student request, when I approve it, then the student can log in and an approval email is created.",
+      "Given a faculty member, when I create their login, then a temporary password is shown once; at first login they must set a new permanent password, and the temporary one stops working.",
+      "Given any non-admin user, when they call an admin page, then access is refused."
+    ],
+    "dependsOn": ""
+  },
+  {
+    "id": "US-04",
+    "title": "Register a project (solo or pair) without repeats",
+    "role": "Student",
+    "moscow": "Must",
+    "pts": 8,
+    "sprint": 1,
+    "status": "Built (Build 1 and 2), tested",
+    "story": "As a student, I want to register my project alone or with one partner, and see what is already registered, so that nobody repeats an idea.",
+    "ac": [
+      "Given I have no team, when I submit a title, domain and abstract, then my project is saved as pending.",
+      "Given a near-identical project exists, when I type or submit mine, then I see the similar project and the submission is refused.",
+      "Given I add a partner, when the partner is an approved student of my own class without a team, then both of us are in the team (a team is one student or two, never more).",
+      "Given my team is saved, then it gets a unique team id such as CH-A-001 that is never reused, and its checking method is fixed from my class.",
+      "Given I already have a team, when I submit another, then it is refused."
+    ],
+    "dependsOn": ""
+  },
+  {
+    "id": "US-05",
+    "title": "Admin approves projects for the dashboard",
+    "role": "Admin",
+    "moscow": "Must",
+    "pts": 5,
+    "sprint": 1,
+    "status": "Built (Build 1), tested",
+    "story": "As the project admin, I want to check each proposal for uniqueness and approve or reject it so that only accepted projects appear on the dashboard.",
+    "ac": [
+      "Given a pending project, when I open it, then I see similar projects with a score.",
+      "Given I approve it, then it appears on every dashboard and the team gets an email.",
+      "Given I reject it, then I must give a reason, the team is freed to submit a new idea and gets an email."
+    ],
+    "dependsOn": ""
+  },
+  {
+    "id": "US-06",
+    "title": "Allocate guides to teams",
+    "role": "Admin",
+    "moscow": "Must",
+    "pts": 8,
+    "sprint": 2,
+    "status": "Built (Build 2), tested",
+    "story": "As the project admin, I want to allocate a guide to every approved team, by team id, with automatic balancing, so that every guide has an even workload.",
+    "ac": [
+      "Given approved teams without a guide, when I run auto-balance, then each team goes to the guide with the fewest teams, and the team and the guide get an email.",
+      "Given a guide at the limit (set by the admin, or spread evenly), then no new team is given to that guide.",
+      "Given any suggestion, when I disagree, then I can change the guide by hand.",
+      "Given I am a guide, when I log in, then I see only my allocated teams."
+    ],
+    "dependsOn": "US-05"
+  },
+  {
+    "id": "US-07",
+    "title": "Verify progress and enter review marks",
+    "role": "Guide, Student",
+    "moscow": "Must",
+    "pts": 8,
+    "sprint": 2,
+    "status": "Built (Build 2), tested",
+    "story": "As a guide, I want to open a team by its team id, verify its progress, and then enter marks and remarks for Review 1 to Review 4 (per rubric criterion) so that the result is recorded; as a student I want to see our marks.",
+    "ac": [
+      "Given Review 1 or 2, when I enter marks above 10 or below 0, then they are rejected; for the final the limit is 30.",
+      "Given a team I do not guide, when I try to enter marks, then access is refused.",
+      "Given the progress is not verified, or the review week is not open, then marks are refused.",
+      "Given marks are saved, then the total out of 50 is calculated automatically.",
+      "Given I am a student, then I see only my own team's marks."
+    ],
+    "dependsOn": "US-06"
+  },
+  {
+    "id": "US-08",
+    "title": "Export the marks report",
+    "role": "Admin",
+    "moscow": "Should",
+    "pts": 5,
+    "sprint": 2,
+    "status": "Built (Build 2, CSV), tested",
+    "story": "As the project admin, I want to export a marks report (CSV) so that results are ready for the department.",
+    "ac": [
+      "Given marks exist, when I export, then each team, guide, review marks, total and grade are listed.",
+      "Given missing marks, then the report shows them as pending, not zero."
+    ],
+    "dependsOn": "US-07"
+  },
+  {
+    "id": "US-09",
+    "title": "Review readiness tracker",
+    "role": "Student, Guide",
+    "moscow": "Should",
+    "pts": 5,
+    "sprint": 3,
+    "status": "Built (Build 2), tested",
+    "story": "As a student, I want to see for each review what is done and what is still missing, by my class's checking method (Git, viva voce or checklist), so that I know where we stand before the review.",
+    "ac": [
+      "Given a review, then I see what is present and a list of what is still needed.",
+      "Given everything needed is present, then the guide can verify and the evidence is locked.",
+      "Given the review is verified, then nobody can change its evidence."
+    ],
+    "dependsOn": "US-06"
+  },
+  {
+    "id": "US-10",
+    "title": "Fair contribution meter",
+    "role": "Guide, Student",
+    "moscow": "Could",
+    "pts": 8,
+    "sprint": 3,
+    "status": "Built (Build 2, Git class; peer ratings not built)",
+    "story": "As a guide, I want to see commits per member (Git class) so that I can judge fair contribution.",
+    "ac": [
+      "Given a team with a GitHub repo, then I see commits per member for the review period.",
+      "Given commits that cannot be matched to a member, then they are counted as 'other people' and credited to nobody.",
+      "Given the GitHub service is unavailable, then the guide sees a clear message and the last saved numbers stay."
+    ],
+    "dependsOn": "US-04"
+  }
+]
