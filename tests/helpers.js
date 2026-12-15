@@ -1,3 +1,4 @@
+
 'use strict';
 const { createApp } = require('../src/app');
 const { createMemoryRepo } = require('../src/repo/memoryRepo');
@@ -12,8 +13,14 @@ const SEED_PW = 'Seed-Test-2026';          // test-only value
 async function makeRepo() {
   if (!process.env.TEST_MYSQL_HOST) return createMemoryRepo();
   const { createMysqlRepo, ensureDatabase } = require('../src/repo/mysqlRepo');
-  const cfg = { host: process.env.TEST_MYSQL_HOST, port: 3306, user: process.env.TEST_MYSQL_USER || 'hub',
-    password: process.env.TEST_MYSQL_PASSWORD || '', database: process.env.TEST_MYSQL_DB || 'campus_test' };
+  const cfg = {
+    host: process.env.TEST_MYSQL_HOST,
+    port: 3306,
+    user: process.env.TEST_MYSQL_USER || 'hub',
+    password: process.env.TEST_MYSQL_PASSWORD || '',
+    database: process.env.TEST_MYSQL_DB || 'campus_test',
+    allowPublicKeyRetrieval: process.env.TEST_MYSQL_ALLOW_PUBLIC_KEY_RETRIEVAL === '1',
+  };
   // creates missing tables AND adds new columns to an older database (the same path a real restart takes)
   await ensureDatabase(cfg, require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'db', 'schema.sql'), 'utf8'));
   const repo = createMysqlRepo(cfg);

@@ -1,9 +1,11 @@
+
 'use strict';
 const mysql = require('mysql2/promise');
 
 function createMysqlRepo(cfg) {
   const pool = mysql.createPool({
     host: cfg.host, port: cfg.port, user: cfg.user, password: cfg.password, database: cfg.database,
+    ...(cfg.allowPublicKeyRetrieval ? { allowPublicKeyRetrieval: true } : {}),
     waitForConnections: true, connectionLimit: 10, dateStrings: false, timezone: 'Z',
   });
   const q = async (sql, params = []) => (await pool.execute(sql, params))[0];
@@ -161,7 +163,14 @@ async function ensureColumns(conn, database) {
  */
 async function ensureDatabase(cfg, schemaSql) {
   if (!/^[A-Za-z0-9_]+$/.test(cfg.database)) throw new Error('DB_NAME may contain only letters, digits and _');
-  const conn = await mysql.createConnection({ host: cfg.host, port: cfg.port, user: cfg.user, password: cfg.password, multipleStatements: true });
+  const conn = await mysql.createConnection({
+    host: cfg.host,
+    port: cfg.port,
+    user: cfg.user,
+    password: cfg.password,
+    ...(cfg.allowPublicKeyRetrieval ? { allowPublicKeyRetrieval: true } : {}),
+    multipleStatements: true,
+  });
   try {
     try { await conn.query(`CREATE DATABASE IF NOT EXISTS \`${cfg.database}\` CHARACTER SET utf8mb4`); } catch { /* no privilege: database must already exist */ }
     await conn.query(`USE \`${cfg.database}\``);
