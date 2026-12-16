@@ -40,6 +40,11 @@ To show "Request access" with a real-looking id, set `SEED_PER_CLASS=48` in `.en
 Edit names and ids in `src/services/seed.js` before the first start. Ids other than 26mcaa45 are made up.
 **Upgrading from Build 1:** the database is upgraded automatically (new columns and tables are added, nothing is deleted). Old teams get no team id; since the data is dummy, the simplest way is to drop the database once and start again.
 
+## Built-in demo projects and keeping your data
+
+- On the very first start the server also creates **12 approved demo projects per class (36 in total)**, already allocated to the five guides (team ids CH-A-001 to CH-A-012, CH-B-..., CH-C-...). They use students 01 to 14 of each class; the real accounts (Jarvis, Vinay Kumar, ...) stay free to register their real project. Set `SEED_DEMO_PROJECTS=0` to start empty. Database created earlier? Run `npm run seed:demo` (adds them only if there are no teams yet).
+- **Data and passwords are permanent only when `MEMORY_DB` is NOT set.** With `MEMORY_DB=1` everything lives in memory and every restart creates new data and new passwords. Remove that line, set `DB_PASSWORD`, make sure MySQL/XAMPP is running, and start again. The starting accounts are created once and never changed by a restart.
+
 ## How it behaves
 
 - **Login** works only for accounts that exist in the database and are active. Unknown emails get the same "Invalid email or password" message.

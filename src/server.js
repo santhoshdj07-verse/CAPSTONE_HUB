@@ -11,6 +11,7 @@ const { createMysqlRepo, ensureDatabase } = require('./repo/mysqlRepo');
 const { createMailer } = require('./services/mailer');
 const { createLimiter } = require('./services/ratelimit');
 const { seedUsers } = require('./services/seed');
+const { seedDemoProjects } = require('./services/demoProjects');
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -33,6 +34,10 @@ async function openRepo(config) {
 
 async function main() {
   const config = loadConfig();
+  if (config.memoryDb) {
+    console.warn('\n*** WARNING: MEMORY_DB=1 is set (in your .env file). Everything is kept only in memory: all data and ALL PASSWORDS are lost and re-created');
+    console.warn('*** every time the server restarts. To keep your data, delete the MEMORY_DB line from .env and run MySQL (see README).\n');
+  }
   const repo = await openRepo(config);
 
   // First start only (empty users table): create the starting accounts.
@@ -49,6 +54,10 @@ async function main() {
     if (saved) console.log(`  ... and ${creds.length - show.length} more students: see seed-credentials.csv`);
     else console.log('  (seed-credentials.csv could not be saved here, so every password is listed above. Copy them now, then clear the logs.)');
     console.log('');
+    if (config.seedDemoProjects) {
+      const n = await seedDemoProjects(repo, { domain: config.emailDomain, perClass: config.seedPerClass });
+      if (n) console.log(`[seed] Added ${n} built-in demo projects (12 per class, approved and allocated to the guides).\n`);
+    }
   }
 
   const mailer = createMailer({ repo, smtp: config.smtp });
