@@ -18,6 +18,7 @@ function loadConfig(env = process.env) {
     seedPassword: env.SEED_PASSWORD || '',
     seedForceChange: env.SEED_FORCE_CHANGE === '1',
     memoryDb: env.MEMORY_DB === '1',
+    seedDemoProjects: env.SEED_DEMO_PROJECTS !== '0',   // 12 built-in dummy projects per class on the first start
     trustProxy: env.TRUST_PROXY === '1',   // set to 1 when a hosting platform puts HTTPS in front of the app
     githubToken: env.GITHUB_TOKEN || '',
     seedPerClass: Math.min(50, Math.max(1, Number(env.SEED_PER_CLASS) || 50)),
