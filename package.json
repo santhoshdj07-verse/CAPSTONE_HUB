@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "MEMORY_DB=1 node src/server.js",
+    "burndown": "node scripts/burndown.js",
     "mail:test": "node scripts/mail-test.js",
     "testcases": "node scripts/run-test-cases.js",
     "test": "node --test tests/*.test.js",
